@@ -1,0 +1,290 @@
+/* ===== BASIC RESET ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    /* dark navy background */
+    background: linear-gradient(160deg, #0a0f1f, #14213d);
+}
+
+/* This class hides any element (JavaScript adds/removes it) */
+.hidden {
+    display: none !important;
+}
+
+/* ===== MAIN CARD (used by both screens) ===== */
+.card {
+    width: 100%;
+    max-width: 460px;
+    padding: 24px 20px;
+    text-align: center;
+    background: #111a30;
+    border: 2px solid #1f2d52;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.15);
+}
+
+/* ===== START SCREEN ===== */
+.title {
+    font-size: 3.4rem;
+    letter-spacing: 8px;
+    color: #39ff14;                               /* neon green */
+    text-shadow: 0 0 12px #39ff14, 0 0 30px #1a9c08;
+}
+
+.subtitle {
+    color: #9fb0d6;
+    margin: 6px 0 18px;
+}
+
+/* little snake picture made of circles */
+.decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #28c711;
+}
+
+.dot.head {
+    background: #39ff14;
+    box-shadow: 0 0 10px #39ff14;
+}
+
+.dot.food {
+    background: #ff4d4d;
+    margin-left: 14px;
+    box-shadow: 0 0 12px #ff4d4d;
+    animation: pulse 1s infinite;                 /* food keeps pulsing */
+}
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.label {
+    color: #9fb0d6;
+    margin-bottom: 8px;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.highscore {
+    margin: 18px 0;
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.help {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: #7f8fb5;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    color: white;
+    background: #1f2d52;
+    border: 2px solid #2d4073;
+    border-radius: 12px;
+    padding: 10px 16px;
+    transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+    touch-action: manipulation;
+}
+
+/* hover animation */
+button:hover {
+    background: #2b3d70;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* selected difficulty button */
+.level-btn.selected {
+    background: #39ff14;
+    color: #0a0f1f;
+    border-color: #39ff14;
+    font-weight: bold;
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.6);
+}
+
+.big-btn {
+    display: block;
+    width: 100%;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 14px;
+    margin-bottom: 10px;
+    color: #0a0f1f;
+    background: #39ff14;
+    border-color: #39ff14;
+    box-shadow: 0 0 16px rgba(57, 255, 20, 0.5);
+}
+
+.big-btn:hover {
+    background: #6dff52;
+}
+
+.small-btn {
+    font-size: 0.9rem;
+    padding: 8px 14px;
+}
+
+/* ===== GAME SCREEN ===== */
+.topbar {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 12px;
+}
+
+.stat {
+    font-size: 0.8rem;
+    color: #9fb0d6;
+    text-transform: uppercase;
+}
+
+.stat span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #39ff14;
+}
+
+/* the box that holds canvas + messages */
+.arena {
+    position: relative;
+    width: 100%;
+}
+
+canvas {
+    display: block;
+    width: 100%;          /* canvas shrinks on small screens */
+    height: auto;
+    border: 3px solid #39ff14;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
+}
+
+/* messages that sit on top of the canvas */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: rgba(10, 15, 31, 0.8);
+    border-radius: 12px;
+}
+
+#messageText {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.overlay h2 {
+    font-size: 2.2rem;
+    color: #ff4d4d;
+    text-shadow: 0 0 12px #ff4d4d;
+}
+
+.overlay p {
+    font-size: 1.2rem;
+}
+
+#newBest {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.overlay .big-btn {
+    width: 70%;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 1.1rem;
+}
+
+/* control buttons under the board */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.controls button {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+/* ===== MOBILE ARROW BUTTONS ===== */
+/* hidden on laptops, shown on small screens */
+.dpad {
+    display: none;
+    grid-template-columns: repeat(3, 64px);
+    grid-template-rows: repeat(2, 64px);
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.dir-btn {
+    font-size: 1.5rem;
+    padding: 0;
+}
+
+/* put the 4 arrows in a "T" shape */
+.dir-btn.up    { grid-column: 2; grid-row: 1; }
+.dir-btn.left  { grid-column: 1; grid-row: 2; }
+.dir-btn.down  { grid-column: 2; grid-row: 2; }
+.dir-btn.right { grid-column: 3; grid-row: 2; }
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 700px), (pointer: coarse) {
+    .dpad {
+        display: grid;
+    }
+}
+
+@media (max-width: 400px) {
+    .title {
+        font-size: 2.6rem;
+        letter-spacing: 5px;
+    }
+    .card {
+        padding: 18px 12px;
+    }
+}

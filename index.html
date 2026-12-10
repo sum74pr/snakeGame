@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This line makes the page fit properly on mobile phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <!-- Link the CSS file (design) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =============== START SCREEN =============== -->
+    <div id="startScreen" class="card">
+        <h1 class="title">SNAKE</h1>
+        <p class="subtitle">Eat food. Grow long. Don't crash!</p>
+
+        <!-- A small decorative snake made with CSS -->
+        <div class="decoration">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="dot head"></span>
+            <span class="dot food"></span>
+        </div>
+
+        <!-- Difficulty buttons -->
+        <p class="label">Choose Difficulty</p>
+        <div class="row">
+            <button class="level-btn" data-level="Easy">Easy</button>
+            <button class="level-btn selected" data-level="Medium">Medium</button>
+            <button class="level-btn" data-level="Hard">Hard</button>
+        </div>
+
+        <p class="highscore">High Score: <span id="bestStart">0</span></p>
+
+        <button id="playBtn" class="big-btn">&#9654; PLAY</button>
+        <button class="sound-btn small-btn">Sound: ON</button>
+
+        <p class="help">Arrow keys / W A S D = move &nbsp;|&nbsp; Space = pause</p>
+    </div>
+
+    <!-- =============== GAME SCREEN =============== -->
+    <div id="gameScreen" class="card hidden">
+
+        <!-- Score bar -->
+        <div class="topbar">
+            <div class="stat">Score<br><span id="score">0</span></div>
+            <div class="stat">Best<br><span id="bestGame">0</span></div>
+            <div class="stat">Level<br><span id="levelText">Medium</span></div>
+        </div>
+
+        <!-- Game board (canvas) with messages on top of it -->
+        <div class="arena">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+            <!-- Message shown before start / when paused -->
+            <div id="message" class="overlay">
+                <p id="messageText">Press START to play</p>
+            </div>
+
+            <!-- Game Over box -->
+            <div id="gameOverBox" class="overlay hidden">
+                <h2>GAME OVER</h2>
+                <p>Your Score: <span id="finalScore">0</span></p>
+                <p>Best Score: <span id="finalBest">0</span></p>
+                <p id="newBest" class="hidden">&#127881; New High Score!</p>
+                <button id="playAgainBtn" class="big-btn">Play Again</button>
+                <button id="menuBtn2" class="small-btn">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Control buttons -->
+        <div class="controls">
+            <button id="startBtn">Start</button>
+            <button id="pauseBtn">Pause</button>
+            <button id="restartBtn">Restart</button>
+            <button id="resetBtn">Reset</button>
+            <button id="menuBtn">Menu</button>
+            <button class="sound-btn">Sound: ON</button>
+        </div>
+
+        <!-- Arrow buttons for mobile phones -->
+        <div class="dpad">
+            <button class="dir-btn up" data-dir="up">&#9650;</button>
+            <button class="dir-btn left" data-dir="left">&#9664;</button>
+            <button class="dir-btn down" data-dir="down">&#9660;</button>
+            <button class="dir-btn right" data-dir="right">&#9654;</button>
+        </div>
+    </div>
+
+    <!-- Link the JavaScript file (logic) -->
+    <script src="script.js"></script>
+</body>
+</html>
